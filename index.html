@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Tienda de Plantas</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f4f0;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+    }
+
+    h1 {
+      color: #2e7d32;
+    }
+
+    .categorias {
+      margin: 30px 0;
+    }
+
+    .categorias button {
+      padding: 15px 25px;
+      margin: 10px;
+      background-color: #a5d6a7;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .categorias button:hover {
+      background-color: #81c784;
+    }
+
+    .catalogo {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+      margin-top: 30px;
+    }
+
+    .producto {
+      background-color: #ffffff;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      width: 220px;
+      padding: 15px;
+    }
+
+    .producto img {
+      width: 100%;
+      border-radius: 6px;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .producto h2 {
+      font-size: 18px;
+      margin: 10px 0 5px;
+    }
+
+    .producto p {
+      color: #388e3c;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Tienda de Plantas</h1>
+  <p>Elige una categoría para ver los productos:</p>
+
+  <div class="categorias">
+    <button onclick="mostrarCategoria('interior')">🌿 Interior</button>
+    <button onclick="mostrarCategoria('exterior')">🌳 Exterior</button>
+    <button onclick="mostrarCategoria('suculentas')">🌵 Suculentas</button>
+  </div>
+
+  <div id="catalogo" class="catalogo"></div>
+
+  <script>
+    const productos = {
+      interior: [
+        { nombre: 'Poto', precio: '$15.00', imagen: 'https://s1.ppllstatics.com/mujerhoy/www/multimedia/202410/02/media/cortadas/poto-begreen-kIaF-U2201395244348DwH-1248x1248@MujerHoy.jpg' },
+        { nombre: 'Espatifilo', precio: '$18.00', imagen: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYGUA3DlX5epCRORwOa4AS7SsOVM1GNtA-dw&s' }
+      ],
+      exterior: [
+        { nombre: 'Lavanda', precio: '$12.00', imagen: 'https://www.clikisalud.net/wp-content/uploads/2020/02/lavanda-beneficios-salud.jpg' },
+        { nombre: 'Rosa', precio: '$20.00', imagen: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTpOpJtCPNaU0y6mSX_oNPPJmWyGqI63gN3Uw&s' }
+      ],
+      suculentas: [
+        { nombre: 'Aloe Vera', precio: '$10.00', imagen: 'https://m.media-amazon.com/images/I/61EU4UhikKL._UF1000,1000_QL80_.jpg' },
+        { nombre: 'Echeveria', precio: '$9.00', imagen: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwamFJoySqERdqDMB9Esu3F6SZ6yWlmNSsUA&s' }
+      ]
+    };
+
+    function mostrarCategoria(categoria) {
+      const catalogo = document.getElementById('catalogo');
+      catalogo.innerHTML = ''; // Limpia el contenido anterior
+
+      productos[categoria].forEach(prod => {
+        const div = document.createElement('div');
+        div.classList.add('producto');
+        div.innerHTML = `
+          <img src="${prod.imagen}" alt="${prod.nombre}">
+          <h2>${prod.nombre}</h2>
+          <p>${prod.precio}</p>
+        `;
+        catalogo.appendChild(div);
+      });
+    }
+  </script>
+
+</body>
+</html>
+
+    
